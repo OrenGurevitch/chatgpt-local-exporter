@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Local ChatGPT Markdown Exporter",
+  "version": "1.0.0",
+  "description": "100% local, zero-external-network exporter for ChatGPT chats and Projects to clean Markdown (+ optional lossless JSON backup).",
+  "permissions": [
+    "tabs",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "action": {
+    "default_title": "Local ChatGPT Markdown Exporter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none';"
+  }
+}

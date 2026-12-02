@@ -1,0 +1,15 @@
+# Build & packaged extension artifacts
+dist/
+*.zip
+
+# Exported conversation outputs (never commit personal chats!)
+chatgpt-exports/
+markdown-output/
+raw-json/
+conversations.json
+
+# Node & OS clutter
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Verify converter mirror parity
+        run: node scripts/sync-converter.mjs --check
+
+      - name: Syntax and mirror check
+        run: npm run check
+
+      - name: Security static audit
+        run: npm run audit:security
+
+      - name: Run unit and sandbox tests
+        run: npm test
+
+      - name: Smoke-test extension packager
+        run: npm run package:ext

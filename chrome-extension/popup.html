@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local ChatGPT Markdown Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>ChatGPT Local Exporter</h1>
+        <p class="subtitle">100% local &middot; zero external network &middot; chatgpt.com only</p>
+      </div>
+      <button id="btnOpenTab" class="btn-link" type="button" title="Open in a persistent tab so batch downloads never pause">
+        Open in Tab &#8599;
+      </button>
+    </header>
+
+    <section class="status-card" id="summaryCard">
+      <div class="status-row">
+        <span class="label">Active tab:</span>
+        <span id="activeTabInfo" class="value">Checking...</span>
+      </div>
+      <div class="status-row">
+        <span class="label">Open chat tabs:</span>
+        <span id="openTabsCount" class="value">0</span>
+      </div>
+    </section>
+
+    <section class="project-card">
+      <div class="section-header">
+        <label for="projectSelect" class="section-title">ChatGPT Project</label>
+        <button id="btnLoadProjects" class="btn-secondary btn-small" type="button">Load My Projects</button>
+      </div>
+      <select id="projectSelect" class="select-input">
+        <option value="">-- Detect from active tab or click "Load My Projects" --</option>
+      </select>
+      <p class="hint" id="projectHint">Exports all chats in the selected Project plus <code>_PROJECT_CONTEXT.md</code>.</p>
+    </section>
+
+    <section class="actions">
+      <button id="btnExportCurrent" class="btn-primary" type="button">
+        Export Current Chat
+      </button>
+      <button id="btnExportProject" class="btn-accent" type="button">
+        Export Current Project (All Chats)
+      </button>
+      <button id="btnExportAllTabs" class="btn-secondary" type="button">
+        Export ALL Open ChatGPT Tabs
+      </button>
+    </section>
+
+    <section class="options-card">
+      <div class="folder-row">
+        <label for="folderInput" class="label">Downloads subfolder:</label>
+        <input id="folderInput" class="text-input" type="text" autocomplete="off" spellcheck="false">
+      </div>
+      <label class="checkbox-row">
+        <input id="optJson" type="checkbox" checked>
+        <span>Include raw <code>.json</code> backup (saved in <code>raw-json/</code>)</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="optThoughts" type="checkbox" checked>
+        <span>Include reasoning / thinking blocks</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="optTools" type="checkbox" checked>
+        <span>Include tool calls, Code Interpreter &amp; web search outputs</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="optBranches" type="checkbox">
+        <span>Include alternate edited / regenerated branches</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="optDomFallback" type="checkbox" checked>
+        <span>Fallback to DOM scraping if API fails</span>
+      </label>
+    </section>
+
+    <div class="tip-banner">
+      <strong>Batch tip:</strong> In Chrome Downloads settings, turn off
+      <em>"Ask where to save each file before downloading"</em> so files save directly into the subfolder without Save dialogs.
+    </div>
+
+    <section class="progress-section hidden" id="progressSection">
+      <div class="progress-header">
+        <span id="progressText">Ready</span>
+        <span id="progressCounter">0 / 0</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <ul class="log-list" id="logList"></ul>
+    </section>
+  </div>
+
+  <script src="lib/converter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

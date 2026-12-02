@@ -1,0 +1,37 @@
+{
+  "name": "chatgpt-local-exporter",
+  "version": "0.1.0",
+  "description": "100% local, zero-dependency, zero-external-network exporter for ChatGPT conversations, max-length read-only chats, and entire ChatGPT Projects to clean Markdown (+ optional lossless JSON backups).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/converter.test.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "sync": "node scripts/sync-converter.mjs",
+    "audit:security": "node scripts/security-check.mjs",
+    "package:ext": "node scripts/package-ext.mjs"
+  },
+  "keywords": [
+    "chatgpt",
+    "chatgpt-exporter",
+    "chatgpt-projects",
+    "markdown",
+    "chrome-extension",
+    "manifest-v3",
+    "local-first",
+    "privacy",
+    "backup",
+    "conversations-json",
+    "codex",
+    "claude-code",
+    "obsidian",
+    "devtools",
+    "zero-dependency",
+    "read-only-chat",
+    "max-length-chat",
+    "json-to-markdown",
+    "llm-tools"
+  ]
+}
